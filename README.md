@@ -42,3 +42,5 @@ All monetary values are integer paise in the API/database. No payment gateway is
 This is a backend foundation, not a fully audited financial product. Add verified payment webhooks, immutable ledger reconciliation, rate limiting/WAF rules, audit logs, data-retention controls, backups, monitoring and a security review before accepting real customer documents or money.
 
 <!-- cloudflare-build-trigger-2026-12-11 -->
+
+<!-- cloudflare-reconnect-trigger-2026-12-11 -->
