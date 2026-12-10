@@ -38,7 +38,7 @@ function App(){
  const filteredServices=useMemo(()=>services.filter(s=>(s.name+" "+s.category).toLowerCase().includes(query.toLowerCase())),[services,query]);
  const addOrder=()=>{const id="VS-"+(10285+orders.length);setOrders([{id,customer:"Demo Customer",service:"New Demo Service Request",date:"11 Dec 2026",amount:75,status:"Pending"},...orders]);notify("Demo order created successfully");setModal(null)};
  const action=(title:string,body:string)=>setModal({title,body,action:"Got it"});
- const navItems: readonly (readonly [string, any])[] = admin?[["Admin Overview",LayoutDashboard],["Manage Operators",Users],["Service Control",Grid2X2],["Wallet & Payments",Wallet],["Commission Settings",SlidersHorizontal],["Staff Management",ShieldCheck],["API Providers",Zap],["Admin Reports",ChartNoAxesCombined],["System Settings",Settings]]:navGroups.flatMap(g=>g.items);
+ const navItems: [string, any][] = admin ? [["Admin Overview",LayoutDashboard],["Manage Operators",Users],["Service Control",Grid2X2],["Wallet & Payments",Wallet],["Commission Settings",SlidersHorizontal],["Staff Management",ShieldCheck],["API Providers",Zap],["Admin Reports",ChartNoAxesCombined],["System Settings",Settings]] : navGroups.reduce<[string, any][]>((all,g)=>all.concat(g.items as [string, any][]), []);
  const title=section;
  const status=(s:string)=><span className={"status status-"+s.toLowerCase().replace(/\s+/g,"-")}>{s}</span>;
  const card=(label:string,value:string,sub:string,Icon:any,trend?:string)=><div className="metric-card"><div className="metric-top"><span>{label}</span><i><Icon size={19}/></i></div><strong>{value}</strong><small>{trend&&<b>{trend}</b>} {sub}</small></div>;
