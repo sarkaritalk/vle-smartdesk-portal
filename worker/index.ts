@@ -26,7 +26,7 @@ async function route(req:Request,env:Env):Promise<Response>{
   if(mobile&&!/^\+?[0-9]{10,15}$/.test(mobile))return fail("Enter a valid mobile number.");
   const exists=await env.DB.prepare("SELECT id FROM users WHERE email=?").bind(email).first();if(exists)return fail("An account with this email already exists.",409);
   const idv=id(),ph=await passwordHash(password);
-  await env.DB.prepare("INSERT INTO users(id,name,email,mobile,password_hash,password_salt,role,status,created_at) VALUES(?,?,?,?,?,?,'operator','pending',?)").bind(idv,name,email,mobile||null,ph.hash,ph.salt,new Date().toISOString()).run();
+  const now=new Date().toISOString(); await env.DB.batch([env.DB.prepare("INSERT INTO users(id,name,email,mobile,password_hash,password_salt,role,status,created_at) VALUES(?,?,?,?,?,?,'operator','pending',?)").bind(idv,name,email,mobile||null,ph.hash,ph.salt,now),env.DB.prepare("INSERT INTO wallets(user_id,balance_paise,updated_at) VALUES(?,0,?)").bind(idv,now)]);
   return json({ok:true,message:"Registration received. Admin approval is required before login."},201);
  }
  if(method==="POST"&&path==="/auth/login"){
@@ -45,7 +45,7 @@ async function route(req:Request,env:Env):Promise<Response>{
   const name=clean(body.name,80),email=clean(body.email,160).toLowerCase(),password=typeof body.password==="string"?body.password:"";
   if(name.length<2||!/^\S+@\S+\.\S+$/.test(email)||password.length<12)return fail("Admin requires name, valid email and password of at least 12 characters.");
   const exists=await env.DB.prepare("SELECT id FROM users WHERE email=?").bind(email).first();if(exists)return fail("This email already exists.",409);
-  const ph=await passwordHash(password);await env.DB.prepare("INSERT INTO users(id,name,email,password_hash,password_salt,role,status,created_at) VALUES(?,?,?,?,?,'admin','active',?)").bind(id(),name,email,ph.hash,ph.salt,new Date().toISOString()).run();
+  const ph=await passwordHash(password),adminId=id(),now=new Date().toISOString();await env.DB.batch([env.DB.prepare("INSERT INTO users(id,name,email,password_hash,password_salt,role,status,created_at) VALUES(?,?,?,?,?,'admin','active',?)").bind(adminId,name,email,ph.hash,ph.salt,now),env.DB.prepare("INSERT INTO wallets(user_id,balance_paise,updated_at) VALUES(?,0,?)").bind(adminId,now)]);
   return json({ok:true,message:"First admin account created. Remove ADMIN_SETUP_KEY after setup."},201);
  }
  const user=await auth(req,env);if(!user)return fail("Please sign in to continue.",401);if(user.status!=="active")return fail("Account is not active.",403);
