@@ -2,13 +2,12 @@ name = "vle-smartdesk-portal"
 main = "./worker/index.ts"
 compatibility_date = "2026-12-11"
 
+[[d1_databases]]
+binding = "DB"
+database_name = "vle-smartdesk-db"
+database_id = "11f61a62-6caf-4567-a99a-8267cdefa16e"
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-
-# After creating a Cloudflare D1 database, add its real database_id here:
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "vle-smartdesk-db"
-# database_id = "REPLACE_WITH_REAL_D1_DATABASE_ID"
