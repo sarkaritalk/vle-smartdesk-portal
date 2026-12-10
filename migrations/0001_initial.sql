@@ -43,3 +43,14 @@ CREATE TABLE IF NOT EXISTS support_tickets (
  subject TEXT NOT NULL,message TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'open',
  created_at TEXT NOT NULL
 );
+
+INSERT OR IGNORE INTO services(id,name,category,description,customer_price,operator_price,status,sort_order,updated_at) VALUES
+('pan-basic','PAN Card Services','Identity','New PAN and correction assistance',6500,3500,'active',1,CURRENT_TIMESTAMP),
+('aadhaar-help','Aadhaar Assistance','Identity','Guidance for authorised Aadhaar services',5000,2500,'active',2,CURRENT_TIMESTAMP),
+('voter-help','Voter ID Services','Identity','Voter registration and correction assistance',5500,3000,'active',3,CURRENT_TIMESTAMP),
+('bihar-rtps','Bihar RTPS Certificates','Certificates','Caste, income and residence application support',7000,4000,'active',4,CURRENT_TIMESTAMP),
+('ration-help','Ration Card Services','State Services','Application and document assistance',6000,3000,'active',5,CURRENT_TIMESTAMP),
+('farmer-help','Farmer Services','Government','Farmer scheme application assistance',6500,3500,'active',6,CURRENT_TIMESTAMP),
+('student-help','Education & Scholarship','Education','Student forms and scholarship assistance',7500,4500,'active',7,CURRENT_TIMESTAMP),
+('photo-studio','Photo & Print Studio','Studio','Photo preparation and print layouts',3500,1500,'active',8,CURRENT_TIMESTAMP),
+('pdf-tools','PDF & Document Tools','Tools','Resize, organise and prepare documents',2500,1000,'active',9,CURRENT_TIMESTAMP);
