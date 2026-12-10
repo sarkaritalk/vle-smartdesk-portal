@@ -211,3 +211,42 @@
  .manual-income-summary{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .manual-income-summary>div{font-size:9pt}
 }
+
+
+/* PAN and Voter personal-record studio */
+.card-studio-intro{padding:24px 26px;margin:0 0 18px;border-radius:16px;background:linear-gradient(120deg,#e9f3fb,#e8f7f2);border:1px solid #d7e9ed}
+.card-studio-intro h2{font:900 24px Manrope;color:#173b52;margin:10px 0 6px}.card-studio-intro p{font-size:11px;color:#627c8d;line-height:1.7;margin:0;max-width:760px}
+.card-studio-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.card-studio-switch>button{display:flex;align-items:center;gap:13px;text-align:left;padding:15px;border:1px solid #dce8ed;border-radius:13px;background:#fff;cursor:pointer;color:#24465b}
+.card-studio-switch>button.selected{border-color:#198d8b;box-shadow:0 0 0 3px #198d8b17;background:#f5fcfb}
+.card-type-mark{width:58px;height:42px;display:grid;place-items:center;border-radius:8px;color:#fff;font-size:12px;font-weight:950;letter-spacing:1px}
+.pan-mark{background:linear-gradient(120deg,#23658e,#398bb0)}.voter-mark{background:linear-gradient(120deg,#287c62,#54a77c);font-size:9px}
+.card-studio-switch b,.card-studio-switch small{display:block}.card-studio-switch b{font-size:12px}.card-studio-switch small{font-size:9px;color:#8093a0;margin-top:4px}
+.card-studio-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);gap:16px;align-items:start}
+.card-entry-panel{min-width:0}.card-studio-help{position:sticky;top:18px}.card-studio-help>p{font-size:10px;line-height:1.7;color:#718797}
+.card-help-item{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid #edf1f3;color:#486477;font-size:10px}.card-help-item svg{color:#15927e;flex:0 0 auto}
+.card-preview-area{padding:15px}.personal-card-preview{width:min(100%,520px);min-height:300px;margin:18px auto;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 15px 35px #18394b24;border:1px solid #d7e2e8;color:#17384e;background:#fff}
+.personal-pan{background:linear-gradient(135deg,#e8f2f9 0%,#f8fbfd 52%,#d9eaf4 100%);border-top:7px solid #2c789f}
+.personal-voter{background:linear-gradient(135deg,#e8f5ee 0%,#fbfdfb 52%,#dcefe4 100%);border-top:7px solid #368968}
+.personal-card-top{display:flex;align-items:center;gap:12px;padding:17px 18px 13px;border-bottom:1px solid #ffffffb8}
+.personal-card-symbol{width:53px;height:42px;display:grid;place-items:center;border-radius:9px;background:#ffffffd9;color:#226b91;font-size:11px;font-weight:950;letter-spacing:1px}
+.personal-voter .personal-card-symbol{color:#267b59}
+.personal-card-top>span:nth-child(2){display:grid;gap:4px;flex:1}.personal-card-top b{font-size:11px;letter-spacing:.5px}.personal-card-top small{font-size:8px;letter-spacing:1px;color:#708694;font-weight:850}
+.personal-card-country{text-align:right;font-size:8px;line-height:1.5;font-weight:900;color:#698391;letter-spacing:.6px}
+.personal-card-body{display:flex;gap:16px;padding:19px 20px 13px;min-height:155px}
+.personal-card-body>img{width:83px;height:104px;object-fit:cover;border:3px solid #fff;border-radius:6px;box-shadow:0 3px 10px #18394b20}
+.personal-card-data{display:grid;align-content:start;gap:5px;min-width:0;flex:1}
+.personal-card-data small,.personal-card-extra small{font-size:7px;letter-spacing:1px;color:#748995;font-weight:900;margin-top:3px}
+.personal-card-data strong{font-size:15px;letter-spacing:1.4px;color:#1e5675;overflow-wrap:anywhere}
+.personal-voter .personal-card-data strong{color:#287b59}
+.personal-card-data b{font-size:11px;overflow-wrap:anywhere;color:#25475b}
+.personal-card-extra{display:grid;grid-template-columns:1fr 1fr;gap:11px 16px;padding:0 20px 18px}
+.personal-card-extra>div{display:grid;gap:4px;min-width:0}.personal-card-extra b{font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+.personal-card-bottom{padding:10px 15px;background:#ffffffb8;border-top:1px solid #ffffff;color:#6b7f8b;text-align:center;font-size:7px;letter-spacing:.65px;font-weight:900;line-height:1.5}
+@media(max-width:850px){.card-studio-layout{grid-template-columns:1fr}.card-studio-help{position:static}}
+@media(max-width:600px){.card-studio-switch{grid-template-columns:1fr}.card-studio-intro{padding:18px}.card-studio-intro h2{font-size:20px}.card-preview-area{padding:8px}.personal-card-preview{min-height:280px}.personal-card-body{padding:15px;gap:11px}.personal-card-body>img{width:70px;height:88px}.personal-card-extra{padding:0 15px 15px}}
+@media print{
+ body:has(.personal-card-preview) *{visibility:hidden!important}
+ body:has(.personal-card-preview) .personal-card-preview,body:has(.personal-card-preview) .personal-card-preview *{visibility:visible!important}
+ body:has(.personal-card-preview) .personal-card-preview{position:absolute;left:0;top:0;width:100%;max-width:none;margin:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
