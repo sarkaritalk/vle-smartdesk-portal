@@ -72,3 +72,24 @@
 .catalog-card-art h3{margin:5px 0 6px}
 .catalog-card-art p{min-height:34px}
 @media(max-width:700px){.catalog-card-art{padding:11px}.catalog-card-art>.service-artwork{height:100px}.catalog-card-art .art-paper{transform:rotate(-2deg) scale(.9)}}
+
+
+/* India-wide state and UT official citizen-services directory */
+.state-directory{padding:64px clamp(16px,4vw,54px);background:linear-gradient(180deg,#f3f8fc,#eaf3f7)}
+.state-directory .public-section-head{max-width:760px;margin:0 auto 28px;text-align:center}
+.state-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:1180px;margin:0 auto}
+.state-portal-card{min-width:0;display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #dce7ed;border-radius:14px;background:#fff;text-decoration:none;color:#18394b;box-shadow:0 4px 14px #18394b09;transition:transform .18s,box-shadow .18s,border-color .18s}
+.state-portal-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #18394b15;border-color:#8fc9c4}
+.state-portal-mark{flex:0 0 46px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:13px;font-weight:900;letter-spacing:.5px;color:#fff;background:linear-gradient(145deg,#1e647b,#168c83);box-shadow:inset 0 1px #ffffff55}
+.state-portal-copy{min-width:0;display:flex;flex-direction:column;gap:4px}
+.state-portal-copy>b{font-size:13px;line-height:1.3;color:#193b4d}
+.state-portal-copy>small{font-size:10px;color:#71838e;line-height:1.35}
+.state-portal-copy>em{display:flex;align-items:center;gap:4px;margin-top:3px;font-style:normal;font-size:9px;font-weight:800;color:#16877e}
+.state-tone-1 .state-portal-mark{background:linear-gradient(145deg,#456b9b,#6684bd)}
+.state-tone-2 .state-portal-mark{background:linear-gradient(145deg,#9a7440,#c29a58)}
+.state-tone-3 .state-portal-mark{background:linear-gradient(145deg,#317e61,#53a17d)}
+.state-tone-4 .state-portal-mark{background:linear-gradient(145deg,#765b9d,#9a7bc0)}
+.state-tone-5 .state-portal-mark{background:linear-gradient(145deg,#a45d61,#ca8583)}
+.state-directory .public-disclaimer{max-width:920px;margin:24px auto 0;text-align:center;font-size:10px;line-height:1.6;color:#748590}
+@media(max-width:800px){.state-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.state-portal-card{padding:12px;gap:10px}.state-portal-mark{width:40px;height:40px;flex-basis:40px;border-radius:11px}}
+@media(max-width:420px){.state-directory{padding:46px 12px}.state-directory-grid{gap:8px}.state-portal-card{padding:10px;align-items:flex-start}.state-portal-mark{width:34px;height:34px;flex-basis:34px;font-size:10px}.state-portal-copy>b{font-size:11px}.state-portal-copy>small{font-size:9px}.state-portal-copy>em{font-size:8px}}
