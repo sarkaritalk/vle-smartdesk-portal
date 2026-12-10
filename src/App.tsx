@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowDownLeft, ArrowRight, ArrowUpRight, Bell, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, ClipboardList, CreditCard, Download, FileText, Filter, Grid2X2, Headphones, Home, IndianRupee, LayoutDashboard, LogOut, Menu, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Sparkles, Users, Wallet, X, Zap, Image as ImageIcon, Landmark, GraduationCap, Tractor, ScanLine, UserCircle, Eye, Edit3, Power, Receipt, ChartNoAxesCombined, Building2, LockKeyhole, Mail, Phone, CalendarDays } from "lucide-react";
+import { Activity, ArrowDownLeft, ArrowRight, ArrowUpRight, Bell, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, ClipboardList, CreditCard, Download, FileText, Filter, Grid2X2, Headphones, Home, IndianRupee, LayoutDashboard, LogOut, Menu, Plus, Search, Settings, ShieldCheck, SlidersHorizontal, Sparkles, Users, Wallet, X, Zap, Image as ImageIcon, Landmark, GraduationCap, Tractor, ScanLine, UserCircle, Eye, Edit3, Power, Receipt, ChartNoAxesCombined, Building2, LockKeyhole, Mail, Phone, CalendarDays, Upload } from "lucide-react";
 
 type ModalState = { title: string; body: string; action?: string } | null;
 type StudioTemplate = { id:string; name:string; category:string; width:number; height:number; theme:string; fields:string[]; active:boolean; updatedAt:string };
