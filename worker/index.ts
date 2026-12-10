@@ -60,12 +60,14 @@ async function route(req:Request,env:Env):Promise<Response>{
   const service=await env.DB.prepare("SELECT id,name,operator_price,status FROM services WHERE id=?").bind(serviceId).first<any>();if(!service||service.status!=="active")return fail("Service is unavailable.",404);
   const wallet=await env.DB.prepare("SELECT balance_paise FROM wallets WHERE user_id=?").bind(user.id).first<any>();const price=Number(service.operator_price);
   if(!wallet||wallet.balance_paise<price)return fail("Insufficient wallet balance.",409);
-  const orderId=id(),orderNo="VSD-"+Date.now().toString().slice(-9),now=new Date().toISOString();
-  await env.DB.batch([
-   env.DB.prepare("UPDATE wallets SET balance_paise=balance_paise-?,updated_at=? WHERE user_id=? AND balance_paise>=?").bind(price,now,user.id,price),
-   env.DB.prepare("INSERT INTO orders(id,user_id,order_number,customer_name,service_id,service_name,amount_paise,status,created_at) VALUES(?,?,?,?,?,?,?,'pending',?)").bind(orderId,user.id,orderNo,customer,service.id,service.name,price,now),
-   env.DB.prepare("INSERT INTO transactions(id,user_id,kind,amount_paise,reference,description,status,created_at) VALUES(?,?,'debit',?,?,?,'completed',?)").bind(id(),user.id,price,orderNo,"Order: "+service.name,now)
+  const orderId=id(),orderNo="VSD-"+Date.now().toString().slice(-9),now=new Date().toISOString(),txId=id();
+  const batch=await env.DB.batch([
+   env.DB.prepare("INSERT INTO transactions(id,user_id,kind,amount_paise,reference,description,status,created_at) SELECT ?,?,'debit',?,?,?,'completed',? WHERE EXISTS (SELECT 1 FROM wallets WHERE user_id=? AND balance_paise>=?)").bind(txId,user.id,price,orderNo,"Order: "+service.name,now,user.id,price),
+   env.DB.prepare("UPDATE wallets SET balance_paise=balance_paise-?,updated_at=? WHERE user_id=? AND EXISTS (SELECT 1 FROM transactions WHERE id=?)").bind(price,now,user.id,txId),
+   env.DB.prepare("INSERT INTO orders(id,user_id,order_number,customer_name,service_id,service_name,amount_paise,status,created_at) SELECT ?,?,?,?,?,?,?,'pending',? WHERE EXISTS (SELECT 1 FROM transactions WHERE id=?)").bind(orderId,user.id,orderNo,customer,service.id,service.name,price,now,txId)
   ]);
+  if(!batch[0]?.meta?.changes)return fail("Insufficient wallet balance.",409);
+  if(!batch[2]?.meta?.changes)return fail("Order could not be created. Please contact support.",500);
   return json({ok:true,order:{id:orderId,orderNumber:orderNo,status:"pending"}},201);
  }
  if(user.role!=="admin")return fail("Admin permission required.",403);
