@@ -93,3 +93,41 @@
 .state-directory .public-disclaimer{max-width:920px;margin:24px auto 0;text-align:center;font-size:10px;line-height:1.6;color:#748590}
 @media(max-width:800px){.state-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.state-portal-card{padding:12px;gap:10px}.state-portal-mark{width:40px;height:40px;flex-basis:40px;border-radius:11px}}
 @media(max-width:420px){.state-directory{padding:46px 12px}.state-directory-grid{gap:8px}.state-portal-card{padding:10px;align-items:flex-start}.state-portal-mark{width:34px;height:34px;flex-basis:34px;font-size:10px}.state-portal-copy>b{font-size:11px}.state-portal-copy>small{font-size:9px}.state-portal-copy>em{font-size:8px}}
+
+
+/* Login-gated state discovery and operator document studio */
+.state-portal-card{width:100%;text-align:left;cursor:pointer;font:inherit}
+.state-portal-card:hover{background:#f7fcfc}
+.state-workspace-intro{padding:22px 24px;margin-bottom:18px;border-radius:16px;background:linear-gradient(120deg,#e6f3fa,#e4f5ef);border:1px solid #d7e9eb}
+.state-workspace-intro h2{margin:10px 0 6px;color:#183d51;font-size:22px}
+.state-workspace-intro p{margin:0;color:#617887;font-size:13px;line-height:1.6}
+.state-workspace-grid{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.state-access-panel,.manual-form-panel{padding:20px}
+.field-label{display:block;font-size:12px;font-weight:800;color:#425b6b;margin:18px 0 7px}
+.field-control,.manual-fields input,.manual-fields select,.manual-fields textarea{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d8e3e9;border-radius:9px;background:#fbfdfe;color:#19394d;font:inherit;font-size:13px;outline:none}
+.field-control:focus,.manual-fields input:focus,.manual-fields select:focus,.manual-fields textarea:focus{border-color:#15958b;box-shadow:0 0 0 3px #15958b18}
+.selected-state-note{font-size:12px;color:#718594;margin:12px 0 16px}
+.form-disclaimer{font-size:10px;line-height:1.6;color:#82919b;margin-top:14px}
+.draft-banner{padding:12px 14px;border:1px solid #e7c77c;background:#fff8e6;border-radius:9px;color:#815d18;display:flex;flex-direction:column;gap:4px}
+.draft-banner b{font-size:11px;letter-spacing:.8px}.draft-banner small{font-size:10px}
+.manual-form-panel>form>h2{font-size:19px;color:#1a3c50;margin:17px 0}
+.manual-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.manual-fields label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:800;color:#526a79}
+.manual-fields .manual-wide{grid-column:1/-1}
+.manual-fields textarea{resize:vertical}
+.manual-print-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding-top:14px;border-top:1px solid #e7edf1}
+.manual-print-footer p{max-width:420px;font-size:10px;line-height:1.5;color:#788b96}
+@media(max-width:850px){.state-workspace-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.state-workspace-intro{padding:17px}.state-workspace-intro h2{font-size:19px}.state-access-panel,.manual-form-panel{padding:14px}.manual-fields{grid-template-columns:1fr}.manual-fields .manual-wide{grid-column:auto}.manual-print-footer{align-items:stretch;flex-direction:column}.manual-print-footer .btn{justify-content:center}}
+@media print{
+ @page{size:A4;margin:14mm}
+ body *{visibility:hidden!important}
+ .manual-print-area,.manual-print-area *{visibility:visible!important}
+ .manual-print-area{position:absolute!important;left:0!important;top:0!important;width:100%!important;padding:0!important;background:#fff!important;color:#172d3c!important;box-shadow:none!important;border:0!important}
+ .manual-print-area .draft-banner{border:2px solid #a77a28!important;background:#fff!important;color:#674a12!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .manual-print-area h2{font-size:20pt!important}
+ .manual-fields{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}
+ .manual-fields input,.manual-fields select,.manual-fields textarea{border:1px solid #9baab3!important;background:#fff!important;color:#111!important;min-height:32px!important}
+ .manual-print-footer button{display:none!important}
+ .manual-print-footer p{font-size:9pt!important;color:#333!important}
+}
