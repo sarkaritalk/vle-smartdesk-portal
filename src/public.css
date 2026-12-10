@@ -131,3 +131,48 @@
  .manual-print-footer button{display:none!important}
  .manual-print-footer p{font-size:9pt!important;color:#333!important}
 }
+
+
+/* Bihar manual certificate data-entry and A4 personal-record preview */
+.manual-entry-form{display:block}
+.manual-entry-form .manual-fields{margin-top:16px}
+.manual-entry-form .draft-banner{margin-bottom:14px}
+.manual-entry-form .manual-fields input[type=file]{padding:9px;background:#fff}
+.photo-upload-label small{font-size:10px;font-weight:500;color:#7a8d98}
+.manual-photo-thumb{width:76px;height:88px;object-fit:cover;border-radius:8px;border:1px solid #d8e3e9;margin-top:5px}
+.manual-preview-wrap{margin-top:15px}
+.manual-preview-toolbar,.manual-preview-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
+.manual-preview-toolbar>span{display:flex;align-items:center;gap:7px;color:#16836e;font-size:11px;font-weight:900;letter-spacing:.5px}
+.manual-a4-preview{width:100%;max-width:790px;min-height:900px;margin:0 auto;padding:34px;background:#fff;border:1px solid #dce5ea;box-shadow:0 8px 28px #19394d12;color:#243d4c;box-sizing:border-box}
+.manual-preview-disclaimer{padding:9px 11px;border:1px solid #d8b66d;background:#fff8e8;color:#76581d;text-align:center;font-size:9px;font-weight:900;letter-spacing:.55px}
+.manual-a4-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding:23px 0 19px;border-bottom:2px solid #315e75}
+.manual-a4-heading small{font-size:9px;font-weight:900;letter-spacing:1.1px;color:#638091}
+.manual-a4-heading h2{font-size:25px;line-height:1.2;color:#193f55;margin:8px 0}
+.manual-a4-heading p{font-size:10px;color:#728591;margin:0}
+.manual-a4-heading img{width:92px;height:110px;object-fit:cover;border:1px solid #d5e0e6;border-radius:4px;padding:3px}
+.manual-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin-top:17px}
+.manual-preview-field{min-height:54px;padding:10px 0;border-bottom:1px solid #e4ebef;display:flex;flex-direction:column;gap:5px;overflow-wrap:anywhere}
+.manual-preview-field small{font-size:9px;color:#718693;font-weight:800;text-transform:uppercase;letter-spacing:.45px}
+.manual-preview-field b{font-size:12px;line-height:1.45;color:#213f51;font-weight:700;white-space:pre-wrap}
+.manual-preview-foot{margin-top:25px;padding:12px;border:1px solid #d9e3e8;background:#f5f8fa;color:#526875;font-size:9px;line-height:1.6}
+.manual-preview-actions{justify-content:flex-end;margin-top:16px}
+@media(max-width:520px){
+ .manual-a4-preview{min-height:0;padding:17px}
+ .manual-a4-heading h2{font-size:20px}
+ .manual-a4-heading img{width:72px;height:88px}
+ .manual-preview-grid{gap:0 12px}
+ .manual-preview-field b{font-size:10px}
+}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ body *{visibility:hidden!important}
+ .manual-preview-wrap,.manual-preview-wrap *,.manual-a4-preview,.manual-a4-preview *{visibility:visible!important}
+ .manual-preview-wrap{position:absolute!important;inset:0!important;width:100%!important;margin:0!important;padding:0!important}
+ .manual-preview-toolbar,.manual-preview-actions{display:none!important}
+ .manual-a4-preview{position:absolute!important;left:0!important;top:0!important;width:190mm!important;max-width:none!important;min-height:277mm!important;margin:0!important;padding:8mm!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+ .manual-preview-disclaimer,.manual-preview-foot{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .manual-preview-grid{grid-template-columns:1fr 1fr!important;gap:0 7mm!important}
+ .manual-preview-field{break-inside:avoid;min-height:15mm!important}
+ .manual-a4-heading{break-inside:avoid}
+}
