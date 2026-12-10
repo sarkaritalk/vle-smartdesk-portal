@@ -16,6 +16,8 @@
   },
   "devDependencies": {
     "typescript": "latest",
-    "vite": "latest"
+    "vite": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest"
   }
 }
