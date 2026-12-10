@@ -24,12 +24,12 @@ const initialOrders = [
   {id:"VS-10280",customer:"Ravi Singh",service:"Ration Card Support",date:"09 Dec 2026",amount:60,status:"Rejected"},
 ];
 const initialUsers = [{name:"Amit Digital Seva",email:"amit@example.com",role:"Operator",wallet:2450,status:"Active"},{name:"Priya Online Centre",email:"priya@example.com",role:"Operator",wallet:870,status:"Active"},{name:"Rahul CSC Point",email:"rahul@example.com",role:"Operator",wallet:0,status:"Pending"},{name:"Demo Staff",email:"staff@example.com",role:"Staff",wallet:0,status:"Active"}];
-const navGroups = [
+const navGroups: { label: string; items: [string, any][] }[] = [
  {label:"WORKSPACE",items:[["Dashboard",LayoutDashboard],["Services",Grid2X2],["Service Orders",ClipboardList],["Customers",Users]]},
  {label:"FINANCE",items:[["My Wallet",Wallet],["Transactions",Activity],["Pricing & Commission",SlidersHorizontal],["Reports & Analytics",ChartNoAxesCombined]]},
  {label:"TOOLS & HELP",items:[["Photo & PDF Tools",ImageIcon],["Support Centre",Headphones]]},
  {label:"ACCOUNT",items:[["My Profile",UserCircle],["Settings",Settings]]}
-] as const;
+];
 const money=(n:number)=>"₹"+n.toLocaleString("en-IN");
 function App(){
  const [section,setSection]=useState("Dashboard"),[admin,setAdmin]=useState(false),[mobile,setMobile]=useState(false),[query,setQuery]=useState(""),[modal,setModal]=useState<ModalState>(null),[toast,setToast]=useState(""),[balance,setBalance]=useState(2450),[services,setServices]=useState(initialServices),[orders,setOrders]=useState(initialOrders),[users,setUsers]=useState(initialUsers),[filter,setFilter]=useState("All"),[amount,setAmount]=useState("500"),[profileName,setProfileName]=useState("Demo VLE Operator");
@@ -38,7 +38,7 @@ function App(){
  const filteredServices=useMemo(()=>services.filter(s=>(s.name+" "+s.category).toLowerCase().includes(query.toLowerCase())),[services,query]);
  const addOrder=()=>{const id="VS-"+(10285+orders.length);setOrders([{id,customer:"Demo Customer",service:"New Demo Service Request",date:"11 Dec 2026",amount:75,status:"Pending"},...orders]);notify("Demo order created successfully");setModal(null)};
  const action=(title:string,body:string)=>setModal({title,body,action:"Got it"});
- const navItems: [string, any][] = admin ? [["Admin Overview",LayoutDashboard],["Manage Operators",Users],["Service Control",Grid2X2],["Wallet & Payments",Wallet],["Commission Settings",SlidersHorizontal],["Staff Management",ShieldCheck],["API Providers",Zap],["Admin Reports",ChartNoAxesCombined],["System Settings",Settings]] : navGroups.reduce<[string, any][]>((all,g)=>all.concat(g.items as [string, any][]), []);
+ const navItems: [string, any][] = admin ? [["Admin Overview",LayoutDashboard],["Manage Operators",Users],["Service Control",Grid2X2],["Wallet & Payments",Wallet],["Commission Settings",SlidersHorizontal],["Staff Management",ShieldCheck],["API Providers",Zap],["Admin Reports",ChartNoAxesCombined],["System Settings",Settings]] : navGroups.reduce<[string, any][]>((all,g)=>all.concat(g.items), []);
  const title=section;
  const status=(s:string)=><span className={"status status-"+s.toLowerCase().replace(/\s+/g,"-")}>{s}</span>;
  const card=(label:string,value:string,sub:string,Icon:any,trend?:string)=><div className="metric-card"><div className="metric-top"><span>{label}</span><i><Icon size={19}/></i></div><strong>{value}</strong><small>{trend&&<b>{trend}</b>} {sub}</small></div>;
