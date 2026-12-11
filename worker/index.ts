@@ -1,7 +1,7 @@
 interface D1Result<T=Record<string, unknown>> { results:T[]; success:boolean; meta?:{changes?:number}; }
 interface D1Prepared { bind(...values:unknown[]):D1Prepared; first<T=Record<string,unknown>>():Promise<T|null>; all<T=Record<string,unknown>>():Promise<D1Result<T>>; run():Promise<D1Result>; }
 interface D1Database { prepare(sql:string):D1Prepared; batch<T=unknown>(stmts:D1Prepared[]):Promise<D1Result<T>[]>; }
-interface Env { ASSETS:{fetch(request:Request):Promise<Response>}; DB?:D1Database; JWT_SECRET?:string; ADMIN_SETUP_KEY?:string; }
+interface Env { ASSETS?:{fetch(request:Request):Promise<Response>}; DB?:D1Database; JWT_SECRET?:string; ADMIN_SETUP_KEY?:string; }
 type User={id:string;name:string;email:string;mobile:string|null;role:"admin"|"operator"|"staff";status:"active"|"pending"|"suspended"};
 const json=(data:unknown,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
 const fail=(message:string,status=400)=>json({ok:false,error:message},status);
@@ -125,5 +125,5 @@ export default {async fetch(req:Request,env:Env):Promise<Response>{
   const origin=req.headers.get("origin");if(origin&&new URL(origin).host!==url.host)return fail("Cross-origin request blocked.",403);
   try{return await route(req,env);}catch(e){console.error("API error",e);return fail("Unexpected server error. Check Worker logs.",500);}
  }
- return env.ASSETS.fetch(req);
+ return env.ASSETS ? env.ASSETS.fetch(req) : fail("Static assets binding ASSETS is unavailable in this preview environment.",503);
 }};
