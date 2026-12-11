@@ -16,9 +16,9 @@ async function auth(req:Request,env:Env){const token=(req.headers.get("authoriza
 const clean=(v:unknown,max=160)=>typeof v==="string"?v.trim().slice(0,max):"";
 async function route(req:Request,env:Env):Promise<Response>{
  if(!env.DB)return fail("Database is not connected yet. Create the Cloudflare D1 database and bind it as DB.",503);
+ const u=new URL(req.url),path=u.pathname.replace(/^\\/api\\/v1\\/?/,"/"),method=req.method;
+ if(method==="GET"&&path==="/health")return json({ok:true,service:"VLE SmartDesk API",database:"connected",authentication:env.JWT_SECRET&&env.JWT_SECRET.length>=32?"configured":"needs_secret",version:1});
  if(!env.JWT_SECRET||env.JWT_SECRET.length<32)return fail("JWT_SECRET is not configured. Add a strong Worker secret before enabling accounts.",503);
- const u=new URL(req.url),path=u.pathname.replace(/^\/api\/v1\/?/,"/"),method=req.method;
- if(method==="GET"&&path==="/health")return json({ok:true,service:"VLE SmartDesk API",database:"connected",version:1});
  if(method==="POST"&&path==="/auth/register"){
   const body=await req.json().catch(()=>null) as any;if(!body)return fail("Invalid JSON.");
   const name=clean(body.name,80),email=clean(body.email,160).toLowerCase(),mobile=clean(body.mobile,16),password=typeof body.password==="string"?body.password:"";
@@ -120,7 +120,7 @@ async function route(req:Request,env:Env):Promise<Response>{
 export default {async fetch(req:Request,env:Env):Promise<Response>{
  const url=new URL(req.url);
  if(url.pathname.startsWith("/api/")){
-  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"allow":"GET,POST,PATCH,DELETE,OPTIONS"}});
+  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"allow":"GET,POST,PATCH,DELETE,OPTIONS","access-control-allow-methods":"GET,POST,PATCH,DELETE,OPTIONS","access-control-allow-headers":"Authorization, Content-Type, x-admin-setup-key"}});
   if(!["GET","POST","PATCH","DELETE"].includes(req.method))return fail("Method not allowed.",405);
   const origin=req.headers.get("origin");if(origin&&new URL(origin).host!==url.host)return fail("Cross-origin request blocked.",403);
   try{return await route(req,env);}catch(e){console.error("API error",e);return fail("Unexpected server error. Check Worker logs.",500);}
