@@ -51,6 +51,12 @@ async function route(req:Request,env:Env):Promise<Response>{
  const user=await auth(req,env);if(!user)return fail("Please sign in to continue.",401);if(user.status!=="active")return fail("Account is not active.",403);
  if(method==="GET"&&path==="/auth/me")return json({ok:true,user});
  if(method==="GET"&&path==="/services"){const rows=await env.DB.prepare("SELECT id,name,category,description,customer_price,operator_price,status FROM services WHERE status='active' ORDER BY sort_order,name").all();return json({ok:true,services:rows.results});}
+ if(method==="GET"&&path==="/templates"){
+  const sql=user.role==="admin"?"SELECT id,name,category,width_mm,height_mm,theme,fields_json,background_front,background_back,positions_front_json,positions_back_json,active,updated_at FROM studio_templates ORDER BY updated_at DESC":"SELECT id,name,category,width_mm,height_mm,theme,fields_json,background_front,background_back,positions_front_json,positions_back_json,active,updated_at FROM studio_templates WHERE active=1 ORDER BY updated_at DESC";
+  const rows=await env.DB.prepare(sql).all<any>();
+  const templates=rows.results.map((r:any)=>({id:r.id,name:r.name,category:r.category,width:r.width_mm,height:r.height_mm,theme:r.theme,fields:JSON.parse(r.fields_json||"[]"),backgroundFrontDataUrl:r.background_front||undefined,backgroundBackDataUrl:r.background_back||undefined,positionsFront:JSON.parse(r.positions_front_json||"{}"),positionsBack:JSON.parse(r.positions_back_json||"{}"),active:Boolean(r.active),updatedAt:r.updated_at}));
+  return json({ok:true,templates});
+ }
  if(method==="GET"&&path==="/wallet"){const row=await env.DB.prepare("SELECT balance_paise,updated_at FROM wallets WHERE user_id=?").bind(user.id).first<any>();return json({ok:true,balancePaise:row?.balance_paise??0,updatedAt:row?.updated_at??null});}
  if(method==="GET"&&path==="/transactions"){const rows=await env.DB.prepare("SELECT id,kind,amount_paise,reference,description,status,created_at FROM transactions WHERE user_id=? ORDER BY created_at DESC LIMIT 100").bind(user.id).all();return json({ok:true,transactions:rows.results});}
  if(method==="GET"&&path==="/orders"){const sql=user.role==="admin"?"SELECT o.id,o.order_number,o.customer_name,o.service_name,o.amount_paise,o.status,o.created_at,u.name AS operator_name FROM orders o JOIN users u ON u.id=o.user_id ORDER BY o.created_at DESC LIMIT 200":"SELECT id,order_number,customer_name,service_name,amount_paise,status,created_at FROM orders WHERE user_id=? ORDER BY created_at DESC LIMIT 100";const rows=user.role==="admin"?await env.DB.prepare(sql).all():await env.DB.prepare(sql).bind(user.id).all();return json({ok:true,orders:rows.results});}
@@ -71,6 +77,30 @@ async function route(req:Request,env:Env):Promise<Response>{
   return json({ok:true,order:{id:orderId,orderNumber:orderNo,status:"pending"}},201);
  }
  if(user.role!=="admin")return fail("Admin permission required.",403);
+
+ if(method==="POST"&&path==="/admin/templates"){
+  const body=await req.json().catch(()=>null) as any;
+  if(!body||typeof body!=="object")return fail("Invalid template payload.");
+  const templateId=clean(body.id,80),name=clean(body.name,100),category=clean(body.category,50),width=Number(body.width),height=Number(body.height),theme=clean(body.theme,16),fields=Array.isArray(body.fields)?body.fields.filter((v:any)=>typeof v==="string").slice(0,40):[];
+  if(!/^[a-zA-Z0-9_-]{2,80}$/.test(templateId)||name.length<2||!category||!Number.isFinite(width)||!Number.isFinite(height)||width<40||width>500||height<40||height>500||!/^#[0-9a-fA-F]{6}$/.test(theme)||!fields.length)return fail("Template fields, name, dimensions or theme colour are invalid.");
+  const front=typeof body.backgroundFrontDataUrl==="string"?body.backgroundFrontDataUrl:"",back=typeof body.backgroundBackDataUrl==="string"?body.backgroundBackDataUrl:"";
+  if(front.length>1400000||back.length>1400000)return fail("Each template background must be 1 MB or smaller.");
+  const posF=JSON.stringify(body.positionsFront&&typeof body.positionsFront==="object"?body.positionsFront:{}),posB=JSON.stringify(body.positionsBack&&typeof body.positionsBack==="object"?body.positionsBack:{});
+  const now=new Date().toISOString();
+  await env.DB.prepare("INSERT INTO studio_templates(id,name,category,width_mm,height_mm,theme,fields_json,background_front,background_back,positions_front_json,positions_back_json,active,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,category=excluded.category,width_mm=excluded.width_mm,height_mm=excluded.height_mm,theme=excluded.theme,fields_json=excluded.fields_json,background_front=excluded.background_front,background_back=excluded.background_back,positions_front_json=excluded.positions_front_json,positions_back_json=excluded.positions_back_json,active=excluded.active,updated_at=excluded.updated_at").bind(templateId,name,category,width,height,theme,JSON.stringify(fields),front||null,back||null,posF,posB,body.active?1:0,now).run();
+  return json({ok:true,id:templateId,updatedAt:now},201);
+ }
+ if(method==="PATCH"&&path.startsWith("/admin/templates/")){
+  const templateId=path.split("/").pop()||"",body=await req.json().catch(()=>null) as any;
+  if(typeof body?.active!=="boolean")return fail("Template active status is required.");
+  const result=await env.DB.prepare("UPDATE studio_templates SET active=?,updated_at=? WHERE id=?").bind(body.active?1:0,new Date().toISOString(),templateId).run();
+  if(!result.meta?.changes)return fail("Template not found.",404);return json({ok:true});
+ }
+ if(method==="DELETE"&&path.startsWith("/admin/templates/")){
+  const templateId=path.split("/").pop()||"";
+  const result=await env.DB.prepare("DELETE FROM studio_templates WHERE id=?").bind(templateId).run();
+  if(!result.meta?.changes)return fail("Template not found.",404);return json({ok:true});
+ }
  if(method==="GET"&&path==="/admin/operators"){const rows=await env.DB.prepare("SELECT id,name,email,mobile,status,created_at FROM users WHERE role='operator' ORDER BY created_at DESC LIMIT 500").all();return json({ok:true,operators:rows.results});}
  if(method==="PATCH"&&path.startsWith("/admin/operators/")){
   const operatorId=path.split("/").pop()||"",body=await req.json().catch(()=>null) as any;if(!body||!["active","pending","suspended"].includes(body.status))return fail("Valid status is required.");
