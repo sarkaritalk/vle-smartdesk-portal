@@ -120,8 +120,8 @@ async function route(req:Request,env:Env):Promise<Response>{
 export default {async fetch(req:Request,env:Env):Promise<Response>{
  const url=new URL(req.url);
  if(url.pathname.startsWith("/api/")){
-  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"allow":"GET,POST,PATCH,OPTIONS"}});
-  if(!["GET","POST","PATCH"].includes(req.method))return fail("Method not allowed.",405);
+  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"allow":"GET,POST,PATCH,DELETE,OPTIONS"}});
+  if(!["GET","POST","PATCH","DELETE"].includes(req.method))return fail("Method not allowed.",405);
   const origin=req.headers.get("origin");if(origin&&new URL(origin).host!==url.host)return fail("Cross-origin request blocked.",403);
   try{return await route(req,env);}catch(e){console.error("API error",e);return fail("Unexpected server error. Check Worker logs.",500);}
  }
