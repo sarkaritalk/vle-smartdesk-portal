@@ -16,7 +16,7 @@ async function auth(req:Request,env:Env){const token=(req.headers.get("authoriza
 const clean=(v:unknown,max=160)=>typeof v==="string"?v.trim().slice(0,max):"";
 async function route(req:Request,env:Env):Promise<Response>{
  if(!env.DB)return fail("Database is not connected yet. Create the Cloudflare D1 database and bind it as DB.",503);
- const u=new URL(req.url),path=u.pathname.replace(/^\\/api\\/v1\\/?/,"/"),method=req.method;
+ const u=new URL(req.url),path=u.pathname.replace(/^\/api\/v1\/?/,"/"),method=req.method;
  if(method==="GET"&&path==="/health")return json({ok:true,service:"VLE SmartDesk API",database:"connected",authentication:env.JWT_SECRET&&env.JWT_SECRET.length>=32?"configured":"needs_secret",version:1});
  if(!env.JWT_SECRET||env.JWT_SECRET.length<32)return fail("JWT_SECRET is not configured. Add a strong Worker secret before enabling accounts.",503);
  if(method==="POST"&&path==="/auth/register"){
