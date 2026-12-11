@@ -320,3 +320,19 @@
  body:has(.custom-positioned-card) .custom-positioned-card{position:absolute;left:0;top:0;width:85.6mm!important;height:54mm!important;max-width:none;margin:0;border-radius:0;box-shadow:none}
  body:has(.custom-positioned-card) .card-preview-side-switch,body:has(.custom-positioned-card) .manual-preview-actions{display:none!important}
 }
+
+
+/* Duplex personal-record preview: both custom sides are shown and printed together. */
+.card-preview-duplex{display:flex;flex-direction:column;align-items:center;gap:16px;padding:12px 0}
+.card-preview-side-block{width:100%;display:flex;flex-direction:column;align-items:center;gap:6px}
+.card-side-label{width:min(100%,520px);font-size:10px;font-weight:900;letter-spacing:1.1px;color:#557181}
+.card-preview-duplex .custom-positioned-card{flex:none;max-width:100%}
+@media print{
+ body:has(.card-preview-duplex) *{visibility:hidden!important}
+ body:has(.card-preview-duplex) .card-preview-duplex,
+ body:has(.card-preview-duplex) .card-preview-duplex *{visibility:visible!important}
+ body:has(.card-preview-duplex) .card-preview-duplex{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:8mm;padding:0}
+ body:has(.card-preview-duplex) .card-preview-side-block{break-inside:avoid;page-break-inside:avoid;width:100%}
+ body:has(.card-preview-duplex) .card-side-label{display:none!important}
+ body:has(.card-preview-duplex) .card-preview-duplex .custom-positioned-card{position:relative;left:auto;top:auto;width:var(--studio-card-width,85.6mm)!important;height:var(--studio-card-height,54mm)!important;margin:0;border-radius:0;box-shadow:none}
+}
